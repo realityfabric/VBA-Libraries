@@ -23,7 +23,9 @@ Private Sub New_Query()
     On Error GoTo TestFail
     
     'Arrange:
+    '@Ignore VariableNotUsed
     Dim Qry As Query
+    '@Ignore AssignmentNotUsed
     Set Qry = New Query
     Assert.Succeed
 
@@ -122,6 +124,7 @@ Private Sub From_Excel_Success()
     Set Qry = New Query
     
     'Act:
+    '@Ignore FunctionReturnValueDiscarded
     Qry.From_Excel ThisWorkbook.Path & "/test_data/QHC_AB_VALIDATION_END_CAL_ERCD_test-sheet-01.xlsx", 2
     
     'Assert:
@@ -188,4 +191,5 @@ TestFail:
     Assert.Fail "Test raised an error: #" & Err.Number & " - " & Err.Description
     Resume TestExit
 End Sub
+
 
