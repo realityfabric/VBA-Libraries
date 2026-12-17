@@ -68,3 +68,36 @@ Public Function KeyExists(ByVal Key As String) As Boolean
 Attribute KeyExists.VB_Description = "Returns True if the given Key exists in the Rows collection."
     KeyExists = CollectionTools.Exists(this.Rows, Key)
 End Function
+
+'@Description("Return a new instance of the Query object which is populated from a file.")
+Public Function From_Excel(ByVal Filename As String, Optional ByVal HeaderRowIndex As Long = 1) As Query
+Attribute From_Excel.VB_Description = "Return a new instance of the Query object which is populated from a file."
+    Set From_Excel = New Query
+    
+    Dim wb As Workbook, _
+        QRow As QueryRow, _
+        RowCount As Long, ColCount As Long, _
+        RowIndex As Long, ColIndex As Long
+    
+    Set wb = Workbooks.Open(Filename:=Filename, ReadOnly:=True)
+    
+    
+    Dim ws As Worksheet
+    Set ws = wb.Sheets.Item(1)
+    With ws
+        RowCount = .UsedRange.Rows.Count()
+        ColCount = .UsedRange.Columns.Count()
+        
+        For RowIndex = HeaderRowIndex To RowCount
+            Set QRow = New QueryRow
+            For ColIndex = 1 To ColCount
+                QRow.Add _
+                    Key:=.Cells.Item(HeaderRowIndex, ColIndex).Value2, _
+                    Value:=.Cells.Item(RowIndex, ColIndex).Value2
+            Next ColIndex
+            From_Excel.Add QRow
+            Set QRow = Nothing
+        Next RowIndex
+    End With
+    wb.Close SaveChanges:=False
+End Function

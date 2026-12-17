@@ -111,3 +111,79 @@ TestFail:
     Assert.Fail "Test raised an error: #" & Err.Number & " - " & Err.Description
     Resume TestExit
 End Sub
+
+'@TestMethod("From_Excel")
+Private Sub From_Excel_Success()
+    On Error GoTo TestFail
+    
+    'Arrange:
+    Dim Qry As Query
+    Set Qry = New Query
+    
+    'Act:
+    Qry.From_Excel ThisWorkbook.Path & "/test_data/QHC_AB_VALIDATION_END_CAL_ERCD_test-sheet-01.xlsx", 2
+    
+    'Assert:
+    Assert.Succeed
+
+TestExit:
+    '@Ignore UnhandledOnErrorResumeNext
+    On Error Resume Next
+    
+    Exit Sub
+TestFail:
+    Assert.Fail "Test raised an error: #" & Err.Number & " - " & Err.Description
+    Resume TestExit
+End Sub
+
+'@TestMethod("From_Excel")
+Private Sub From_Excel_Count()
+    On Error GoTo TestFail
+    
+    'Arrange:
+    Dim Qry As Query
+    Set Qry = New Query
+    
+    Assert.AreEqual 6&, _
+        Qry.From_Excel(ThisWorkbook.Path & "/test_data/QHC_AB_VALIDATION_END_CAL_ERCD_test-sheet-01.xlsx", 2) _
+           .Count()
+
+TestExit:
+    '@Ignore UnhandledOnErrorResumeNext
+    On Error Resume Next
+    
+    Exit Sub
+TestFail:
+    Assert.Fail "Test raised an error: #" & Err.Number & " - " & Err.Description
+    Resume TestExit
+End Sub
+
+'@TestMethod("From_Excel")
+Private Sub From_Excel_CorrectHeaders()
+    On Error GoTo TestFail
+    
+    'Arrange:
+    Dim Qry As Query, QRow As QueryRow
+    Set Qry = New Query
+    Set Qry = Qry.From_Excel(ThisWorkbook.Path & "/test_data/QHC_AB_VALIDATION_END_CAL_ERCD_test-sheet-01.xlsx", 2)
+    Set QRow = Qry.Item(1)
+    With QRow
+        Assert.AreEqual 22&, .Count()
+        Assert.AreEqual "Company", .Item(1)
+        Assert.AreEqual "Name", .Item(2)
+        Assert.AreEqual "Apply Data Protection", .Item(3)
+        Assert.AreEqual "ID", .Item(4)
+        Assert.AreEqual "Empl Record", .Item(5)
+        Assert.AreEqual "Calendar Group", .Item(6)
+        ' TODO: Assert the rest of the header values
+    End With
+
+TestExit:
+    '@Ignore UnhandledOnErrorResumeNext
+    On Error Resume Next
+    
+    Exit Sub
+TestFail:
+    Assert.Fail "Test raised an error: #" & Err.Number & " - " & Err.Description
+    Resume TestExit
+End Sub
