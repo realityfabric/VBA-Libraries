@@ -24,7 +24,7 @@ Private Sub Class_Initialize()
 End Sub
 
 '@Description("Add an element for a given Key. Wrapper for Collection.Add().")
-Public Sub Add(ByVal Key As String, ByVal Value As Variant, Optional ByVal AllowDuplicateKeys As Boolean = False)
+Public Sub Add(ByRef Key As String, ByVal Value As Variant, Optional ByVal AllowDuplicateKeys As Boolean = False)
 Attribute Add.VB_Description = "Add an element for a given Key. Wrapper for Collection.Add()."
     ' TODO: Implement Before and After parameters
     If KeyExists(Key) And AllowDuplicateKeys Then Key = Key & "+"
