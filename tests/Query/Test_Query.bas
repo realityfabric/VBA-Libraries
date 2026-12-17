@@ -1,4 +1,5 @@
 Attribute VB_Name = "Test_Query"
+'@IgnoreModule MultipleDeclarations
 '@TestModule
 '@Folder("Library.Query.Tests")
 
@@ -187,3 +188,4 @@ TestFail:
     Assert.Fail "Test raised an error: #" & Err.Number & " - " & Err.Description
     Resume TestExit
 End Sub
+
