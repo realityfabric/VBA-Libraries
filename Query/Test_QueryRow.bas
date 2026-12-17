@@ -184,3 +184,54 @@ TestFail:
     Assert.Fail "Test raised an error: #" & Err.Number & " - " & Err.Description
     Resume TestExit
 End Sub
+
+'@TestMethod("Collection.Add")
+Private Sub AddDuplicate_NoArg()
+    Const ExpectedError As Long = 457 ' "This key is already associated with an element of this collection"
+    On Error GoTo TestFail
+    
+    'Arrange:
+    Dim QRow As QueryRow
+    Set QRow = New QueryRow
+    
+    QRow.Add "Key", 1
+    
+    'Act:
+    QRow.Add "Key", 2
+    
+Assert:
+    Assert.Fail "Expected error was not raised"
+
+TestExit:
+    Exit Sub
+TestFail:
+    Debug.Print Err.Number & ": " & Err.Description
+    If Err.Number = ExpectedError Then
+        Resume TestExit
+    Else
+        Resume Assert
+    End If
+End Sub
+
+'@TestMethod("Collection.Add")
+Private Sub AddDuplicate_AllowDupes()
+    On Error GoTo TestFail
+    
+    Dim Row As QueryRow
+    Set Row = New QueryRow
+    
+    Row.Add "Key", 1, AllowDuplicateKeys:=True
+    Row.Add "Key", 2, AllowDuplicateKeys:=True
+    
+    Assert.AreEqual 1, Row.Item("Key")
+    Assert.AreEqual 2, Row.Item("Key+")
+
+TestExit:
+    '@Ignore UnhandledOnErrorResumeNext
+    On Error Resume Next
+    
+    Exit Sub
+TestFail:
+    Assert.Fail "Test raised an error: #" & Err.Number & " - " & Err.Description
+    Resume TestExit
+End Sub
